@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "TEYZIX Attendance",
+    "slug": "teyzix-attendance",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#0A1628"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.teyzixcore.attendance",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app requires location to geo-tag your check-in and check-out.",
+        "NSLocationAlwaysUsageDescription": "This app requires location to geo-tag your check-in and check-out.",
+        "NSCameraUsageDescription": "This app requires camera access for daily report photos.",
+        "NSPhotoLibraryUsageDescription": "This app requires photo library access to attach photos to reports."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A1628"
+      },
+      "package": "com.teyzixcore.attendance",
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "CAMERA",
+        "READ_EXTERNAL_STORAGE",
+        "WRITE_EXTERNAL_STORAGE",
+        "INTERNET",
+        "ACCESS_NETWORK_STATE"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow TEYZIX Attendance to use your location for geo-tagged check-ins."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow TEYZIX Attendance to access your camera."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow TEYZIX Attendance to access your photos."
+        }
+      ]
+    ]
+  }
+}

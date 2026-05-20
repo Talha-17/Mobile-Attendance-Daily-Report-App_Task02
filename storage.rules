@@ -1,0 +1,12 @@
+// storage.rules
+// Deploy with: firebase deploy --only storage
+
+version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Report photos: only the owning user can read/write
+    match /reports/{userId}/{allPaths=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}
